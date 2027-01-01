@@ -74,6 +74,7 @@ SCHEMA_TYPE_HTML = schema_utils.SCHEMA_TYPE_HTML
 SCHEMA_TYPE_INT = schema_utils.SCHEMA_TYPE_INT
 SCHEMA_TYPE_LIST = schema_utils.SCHEMA_TYPE_LIST
 SCHEMA_TYPE_BASESTRING = schema_utils.SCHEMA_TYPE_BASESTRING
+SCHEMA_TYPE_BYTES = schema_utils.SCHEMA_TYPE_BYTES
 SCHEMA_TYPE_UNICODE = schema_utils.SCHEMA_TYPE_UNICODE
 SCHEMA_TYPE_UNICODE_OR_NONE = schema_utils.SCHEMA_TYPE_UNICODE_OR_NONE
 SCHEMA_TYPE_OBJECT_DICT = schema_utils.SCHEMA_TYPE_OBJECT_DICT
@@ -86,6 +87,7 @@ ALLOWED_SCHEMA_TYPES = [
     SCHEMA_TYPE_INT,
     SCHEMA_TYPE_LIST,
     SCHEMA_TYPE_BASESTRING,
+    SCHEMA_TYPE_BYTES,
     SCHEMA_TYPE_UNICODE,
     SCHEMA_TYPE_UNICODE_OR_NONE,
     SCHEMA_TYPE_OBJECT_DICT,
@@ -1352,6 +1354,21 @@ class SchemaNormalizationUnitTests(test_utils.GenericTestBase):
         invalid_values_with_error_messages = [
             (12, 'Expected string, received 12'),
             (None, 'Expected string, received None'),
+        ]
+
+        self.check_normalization(
+            schema, mappings, invalid_values_with_error_messages
+        )
+
+    def test_bytes_schema(self) -> None:
+        schema = {
+            'type': schema_utils.SCHEMA_TYPE_BYTES,
+        }
+        mappings = [(b'\x89PNG\xff', b'\x89PNG\xff'), (b'', b'')]
+        invalid_values_with_error_messages = [
+            ('image', 'Expected bytes, received str'),
+            (12, 'Expected bytes, received int'),
+            (None, 'Expected bytes, received NoneType'),
         ]
 
         self.check_normalization(

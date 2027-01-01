@@ -110,7 +110,7 @@ class TopicEditorStoryHandler(
             },
             'filename': {'schema': {'type': 'basestring'}},
             'thumbnailBgColor': {'schema': {'type': 'basestring'}},
-            'image': {'schema': {'type': 'basestring'}},
+            'image': {'schema': {'type': 'bytes'}},
             'story_url_fragment': constants.SCHEMA_FOR_STORY_URL_FRAGMENTS,
         },
     }

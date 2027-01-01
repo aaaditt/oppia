@@ -66,6 +66,7 @@ SCHEMA_TYPE_INT = 'int'
 SCHEMA_TYPE_LIST = 'list'
 SCHEMA_TYPE_UNICODE = 'unicode'
 SCHEMA_TYPE_BASESTRING = 'basestring'
+SCHEMA_TYPE_BYTES = 'bytes'
 SCHEMA_TYPE_UNICODE_OR_NONE = 'unicode_or_none'
 SCHEMA_TYPE_OBJECT_DICT = 'object_dict'
 SCHEMA_TYPE_WEAK_MULTIPLE = 'weak_multiple'
@@ -82,6 +83,7 @@ ALL_SCHEMAS: Dict[str, type] = {
     SCHEMA_TYPE_LIST: list,
     SCHEMA_TYPE_UNICODE: str,
     SCHEMA_TYPE_BASESTRING: str,
+    SCHEMA_TYPE_BYTES: bytes,
     SCHEMA_TYPE_UNICODE_OR_NONE: str,
 }
 
@@ -237,6 +239,13 @@ def normalize_against_schema(
         # TODO(#14028): Use just one type.
         assert isinstance(obj, (str, bytes)), (
             'Expected string, received %s' % obj
+        )
+        normalized_obj = obj
+    elif schema[SCHEMA_KEY_TYPE] == SCHEMA_TYPE_BYTES:
+        # Only the type is included in the message, since the value can be the
+        # whole content of an uploaded file.
+        assert isinstance(obj, bytes), (
+            'Expected bytes, received %s' % type(obj).__name__
         )
         normalized_obj = obj
     elif schema[SCHEMA_KEY_TYPE] == SCHEMA_TYPE_UNICODE:

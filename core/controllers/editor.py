@@ -1399,7 +1399,7 @@ class ImageUploadHandler(
     }
     HANDLER_ARGS_SCHEMAS = {
         'POST': {
-            'image': {'schema': {'type': 'basestring'}},
+            'image': {'schema': {'type': 'bytes'}},
             'filename': {
                 'schema': {
                     'type': 'basestring',

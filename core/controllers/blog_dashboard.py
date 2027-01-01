@@ -255,7 +255,7 @@ class BlogPostHandler(
         },
         'POST': {
             'thumbnail_filename': {'schema': {'type': 'basestring'}},
-            'image': {'schema': {'type': 'basestring'}},
+            'image': {'schema': {'type': 'bytes'}},
         },
         'DELETE': {},
     }

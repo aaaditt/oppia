@@ -422,7 +422,7 @@ class NewTopicHandler(
                     'choices': constants.ALLOWED_THUMBNAIL_BG_COLORS['topic'],
                 }
             },
-            'image': {'schema': {'type': 'basestring'}},
+            'image': {'schema': {'type': 'bytes'}},
             'page_title_fragment': {
                 'schema': {
                     'type': 'basestring',

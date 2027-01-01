@@ -2675,7 +2675,7 @@ class ImageUploadHandlerTest(test_utils.GenericTestBase):
         }
         HANDLER_ARGS_SCHEMAS = {
             'POST': {
-                'image': {'schema': {'type': 'basestring'}},
+                'image': {'schema': {'type': 'bytes'}},
                 'filename': {'schema': {'type': 'basestring'}},
                 'filename_prefix': {
                     'schema': {'type': 'basestring'},

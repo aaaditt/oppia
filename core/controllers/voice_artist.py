@@ -69,7 +69,7 @@ class AudioUploadHandler(
         'POST': {
             'raw_audio_file': {
                 'schema': {
-                    'type': 'basestring',
+                    'type': 'bytes',
                     'validators': [{'id': 'is_valid_audio_file'}],
                 }
             },

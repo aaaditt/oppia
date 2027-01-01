@@ -451,7 +451,7 @@ class UploadExplorationHandlerNormalizedRequestDict(TypedDict):
     dictionary.
     """
 
-    yaml_file: str
+    yaml_file: bytes
 
 
 class UploadExplorationHandler(
@@ -463,7 +463,7 @@ class UploadExplorationHandler(
 
     URL_PATH_ARGS_SCHEMAS: Dict[str, str] = {}
     HANDLER_ARGS_SCHEMAS = {
-        'POST': {'yaml_file': {'schema': {'type': 'basestring'}}}
+        'POST': {'yaml_file': {'schema': {'type': 'bytes'}}}
     }
 
     @acl_decorators.can_upload_exploration
@@ -471,7 +471,7 @@ class UploadExplorationHandler(
         """Handles POST requests."""
         assert self.user_id is not None
         assert self.normalized_request is not None
-        yaml_content = self.normalized_request['yaml_file']
+        yaml_content = self.normalized_request['yaml_file'].decode('utf-8')
 
         new_exploration_id = exp_fetchers.get_new_exploration_id()
         if constants.ALLOW_YAML_FILE_UPLOAD:

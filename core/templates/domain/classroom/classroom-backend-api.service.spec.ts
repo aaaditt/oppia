@@ -432,6 +432,40 @@ describe('Classroom backend API service', function () {
     expect(failHandler).not.toHaveBeenCalled();
   }));
 
+  it('should upload the classroom images when they are present', fakeAsync(() => {
+    const image = new Blob(['image'], {type: 'image/png'});
+
+    classroomBackendApiService.updateClassroomDataAsync('math_classroom_id', {
+      ...classroomBackendDict,
+      thumbnail_data: {
+        ...classroomBackendDict.thumbnail_data,
+        image_data: image,
+      },
+      banner_data: {...classroomBackendDict.banner_data, image_data: image},
+    });
+    const req = httpTestingController.expectOne('/classroom/math_classroom_id');
+
+    expect(req.request.body.get('thumbnail_image').size).toEqual(image.size);
+    expect(req.request.body.get('banner_image').size).toEqual(image.size);
+
+    req.flush({});
+    flushMicrotasks();
+  }));
+
+  it('should not send the classroom images when they are absent', fakeAsync(() => {
+    classroomBackendApiService.updateClassroomDataAsync(
+      'math_classroom_id',
+      classroomBackendDict
+    );
+    const req = httpTestingController.expectOne('/classroom/math_classroom_id');
+
+    expect(req.request.body.has('thumbnail_image')).toBeFalse();
+    expect(req.request.body.has('banner_image')).toBeFalse();
+
+    req.flush({});
+    flushMicrotasks();
+  }));
+
   it('should handle errorcallback while updating classroom data', fakeAsync(() => {
     let successHandler = jasmine.createSpy('success');
     let failHandler = jasmine.createSpy('fail');

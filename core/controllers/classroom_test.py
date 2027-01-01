@@ -562,6 +562,30 @@ class ClassroomAdminTests(BaseClassroomControllerTests):
 
         self.logout()
 
+    def test_update_classroom_without_changing_images(self) -> None:
+        self.login(self.CURRICULUM_ADMIN_EMAIL, is_super_admin=True)
+        classroom_handler_url = '%s/%s' % (
+            feconf.CLASSROOM_HANDLER_URL,
+            self.physics_classroom_id,
+        )
+        csrf_token = self.get_new_csrf_token()
+
+        self.physics_classroom_dict['name'] = 'Quantum physics'
+
+        self.put_json(
+            classroom_handler_url,
+            {'classroom_dict': self.physics_classroom_dict},
+            csrf_token=csrf_token,
+        )
+
+        physics_classroom = classroom_config_services.get_classroom_by_id(
+            self.physics_classroom_id
+        )
+        self.assertEqual(
+            physics_classroom.to_dict(), self.physics_classroom_dict
+        )
+        self.logout()
+
     def test_update_classroom_thumbnail_data_only(self) -> None:
         self.login(self.CURRICULUM_ADMIN_EMAIL, is_super_admin=True)
         classroom_handler_url = '%s/%s' % (

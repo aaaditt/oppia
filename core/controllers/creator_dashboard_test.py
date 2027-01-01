@@ -640,8 +640,9 @@ class CreationButtonsTests(test_utils.GenericTestBase):
 
         response = self.post_json(
             feconf.UPLOAD_EXPLORATION_URL,
-            {'yaml_file': ''},
+            {},
             csrf_token=csrf_token,
+            upload_files=[('yaml_file', 'unused_filename', self.raw_yaml)],
             expected_status_int=401,
         )
         self.assertEqual(

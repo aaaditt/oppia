@@ -1354,6 +1354,7 @@ class SchemaNormalizationUnitTests(test_utils.GenericTestBase):
         invalid_values_with_error_messages = [
             (12, 'Expected string, received 12'),
             (None, 'Expected string, received None'),
+            (b'test1', 'Expected string, received b\'test1\''),
         ]
 
         self.check_normalization(

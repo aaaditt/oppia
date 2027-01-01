@@ -273,8 +273,15 @@ class ClassroomHandler(
                     'object_class': classroom_config_domain.Classroom,
                 }
             },
-            'thumbnail_image': {'schema': {'type': 'basestring'}},
-            'banner_image': {'schema': {'type': 'basestring'}},
+            # The images are only sent when they have been changed.
+            'thumbnail_image': {
+                'schema': {'type': 'bytes'},
+                'default_value': None,
+            },
+            'banner_image': {
+                'schema': {'type': 'bytes'},
+                'default_value': None,
+            },
         },
         'DELETE': {},
     }
@@ -339,9 +346,11 @@ class ClassroomHandler(
                     'can only be assigned to one classroom.' % topic_name
                 )
 
-        raw_thumbnail_image = self.normalized_request['thumbnail_image']
+        raw_thumbnail_image = self.normalized_request.get(
+            'thumbnail_image', b''
+        )
         thumbnail_filename = classroom.thumbnail_data.filename
-        raw_banner_image = self.normalized_request['banner_image']
+        raw_banner_image = self.normalized_request.get('banner_image', b'')
         banner_filename = classroom.banner_data.filename
         existing_classroom = classroom_config_services.get_classroom_by_id(
             classroom_id

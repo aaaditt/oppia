@@ -308,11 +308,13 @@ export class ClassroomBackendApiService {
           },
         })
       );
-      body.append(
-        'thumbnail_image',
-        classroomDict.thumbnail_data.image_data ?? ''
-      );
-      body.append('banner_image', classroomDict.banner_data.image_data ?? '');
+      // The image data is only present when a new image has been uploaded.
+      if (classroomDict.thumbnail_data.image_data) {
+        body.append('thumbnail_image', classroomDict.thumbnail_data.image_data);
+      }
+      if (classroomDict.banner_data.image_data) {
+        body.append('banner_image', classroomDict.banner_data.image_data);
+      }
 
       this.http
         .put<void>(classroomUrl, body)
